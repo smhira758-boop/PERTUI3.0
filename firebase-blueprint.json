@@ -1,0 +1,165 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile and productivity data",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "avatarMood": { "type": "string", "enum": ["happy", "glowing", "tired", "sad"] },
+        "productivityScore": { "type": "number" },
+        "lastSessionDate": { "type": "string", "format": "date-time" },
+        "studyStreak": { "type": "number" },
+        "goals": {
+          "type": "object",
+          "properties": {
+            "academic": { "type": "number" },
+            "skills": { "type": "number" },
+            "sideHustles": { "type": "number" }
+          }
+        },
+        "examDate": { "type": "string", "format": "date" }
+      },
+      "required": ["uid", "email", "displayName", "avatarMood", "productivityScore"]
+    },
+    "Note": {
+      "title": "Note",
+      "description": "User study notes",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "metadata": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "flashcardIds": { "type": "array", "items": { "type": "string" } },
+        "quizId": { "type": "string" }
+      },
+      "required": ["id", "userId", "title", "content", "createdAt"]
+    },
+    "Flashcard": {
+      "title": "Flashcard",
+      "description": "AI generated flashcard",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "noteId": { "type": "string" },
+        "userId": { "type": "string" },
+        "question": { "type": "string" },
+        "answer": { "type": "string" }
+      },
+      "required": ["id", "noteId", "userId", "question", "answer"]
+    },
+    "Quiz": {
+      "title": "Quiz",
+      "description": "AI generated quiz",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "noteId": { "type": "string" },
+        "userId": { "type": "string" },
+        "questions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "question": { "type": "string" },
+              "options": { "type": "array", "items": { "type": "string" } },
+              "correctAnswer": { "type": "string" }
+            }
+          }
+        },
+        "score": { "type": "number" }
+      },
+      "required": ["id", "noteId", "userId", "questions"]
+    },
+    "Roadmap": {
+      "title": "Roadmap",
+      "description": "AI generated learning roadmap",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "goal": { "type": "string" },
+        "description": { "type": "string" },
+        "phases": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": { "type": "string" },
+              "description": { "type": "string" },
+              "milestones": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "goal", "phases", "createdAt"]
+    },
+    "PlannerTask": {
+      "title": "PlannerTask",
+      "description": "User daily task",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "text": { "type": "string" },
+        "completed": { "type": "boolean" },
+        "type": { "type": "string" },
+        "category": { "type": "string", "enum": ["academic", "skill", "hustle"] },
+        "time": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "text", "completed", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "User notification",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "type": { "type": "string", "enum": ["info", "warning", "success"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "title", "message", "type", "read", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profile document"
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": "Note",
+      "description": "Collection of user notes"
+    },
+    "/users/{userId}/flashcards/{cardId}": {
+      "schema": "Flashcard",
+      "description": "Collection of user flashcards"
+    },
+    "/users/{userId}/quizzes/{quizId}": {
+      "schema": "Quiz",
+      "description": "Collection of user quizzes"
+    },
+    "/users/{userId}/roadmaps/{roadmapId}": {
+      "schema": "Roadmap",
+      "description": "Collection of user roadmaps"
+    },
+    "/users/{userId}/planner_tasks/{taskId}": {
+      "schema": "PlannerTask",
+      "description": "Collection of user planner tasks"
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": "Notification",
+      "description": "Collection of user notifications"
+    }
+  }
+}
